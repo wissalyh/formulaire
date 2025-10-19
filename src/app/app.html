@@ -1,0 +1,42 @@
+<div class="card w-50 p-4 mx-auto mt-5">
+    <h1 class="display-4 text-center">Contact Us</h1>
+    <form [formGroup]="contactForm" (ngSubmit)="send()">
+
+        <input 
+            formControlName="name" 
+            type="text" 
+            placeholder="name" 
+            class="form-control mt-2"
+            [ngClass]="{'error': contactForm.controls['name'].invalid && contactForm.controls['name'].touched}"
+        >
+        @if (contactForm.controls['name'].invalid && contactForm.controls['name'].touched){
+            <p class="text-danger"> invalid name </p>
+        }
+
+        <input 
+            formControlName="email" 
+            type="email" 
+            placeholder="email" 
+            class="form-control mt-2"
+            [ngClass]="{'error': contactForm.controls['email'].invalid && contactForm.controls['email'].touched}"
+        >
+        @if (contactForm.controls['email'].invalid && contactForm.controls['email'].touched){
+            <p class="text-danger"> invalid email</p>
+        }
+
+        <input 
+            formControlName="subject" 
+            type="text" 
+            placeholder="subject" 
+            class="form-control mt-2"
+            [ngClass]="{'error': contactForm.controls['subject'].invalid && contactForm.controls['subject'].touched}"
+        >
+        @if (contactForm.controls['subject'].invalid && contactForm.controls['subject'].touched){
+            <p class="text-danger">invalid subject</p>
+        }
+
+        <textarea formControlName="message" cols="30" rows="5" placeholder="message" class="form-control mt-2"></textarea>
+        
+        <button [disabled]="contactForm.invalid" class="btn btn-primary form-control mt-2">Send</button>
+    </form>
+</div>
